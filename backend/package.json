@@ -1,0 +1,30 @@
+{
+  "name": "webhook-delivery-platform",
+  "version": "0.1.0",
+  "description": "A mini Svix: webhook delivery platform with signed, retried, logged event delivery",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --env-file=.env src/server.js",
+    "dev": "node --env-file=.env --watch src/server.js",
+    "test": "node --env-file=.env.example --test \"tests/**/*.test.js\"",
+    "worker": "node --env-file=.env src/workers/deliveryWorker.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "webhooks",
+    "event-delivery",
+    "bullmq",
+    "hmac",
+    "nodejs"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2",
+    "mongoose": "^9.13.7",
+    "pino": "^9.6.0",
+    "zod": "^4.6.7"
+  }
+}
